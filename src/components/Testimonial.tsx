@@ -1,0 +1,35 @@
+import { portfolio } from '../data/portfolio'
+import { Reveal } from './ui/Reveal'
+
+export function Testimonial() {
+  const { testimonial: t } = portfolio
+  return (
+    <section aria-labelledby="feedback-title" className="bg-blush-soft py-24 md:py-32">
+      <div className="container-page">
+        <Reveal>
+          <h2 id="feedback-title" className="eyebrow text-center text-ink/60">
+            Client feedback
+          </h2>
+          <figure className="mx-auto mt-8 max-w-3xl text-center">
+            <blockquote className="font-serif text-3xl leading-[1.2] text-balance md:text-5xl">“{t.quote}”</blockquote>
+            <figcaption className="mt-10 flex items-center justify-center gap-4">
+              <img
+                src={t.image.src}
+                width={t.image.width}
+                height={t.image.height}
+                alt={t.image.alt}
+                loading="lazy"
+                decoding="async"
+                className="size-14 rounded-full object-cover"
+              />
+              <span className="text-left">
+                <span className="block font-medium">{t.author}</span>
+                <span className="block text-sm text-ink/65">{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
