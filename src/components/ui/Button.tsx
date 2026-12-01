@@ -1,12 +1,13 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react'
 
-type Variant = 'solid' | 'outline' | 'blush' | 'ghost-light'
+type Variant = 'solid' | 'outline' | 'blush' | 'light' | 'ghost-light'
 
 const styles: Record<Variant, string> = {
-  solid: 'bg-ink text-porcelain hover:bg-ink-soft',
-  outline: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-porcelain',
-  blush: 'bg-blush text-ink hover:bg-blush-soft',
-  'ghost-light': 'border border-porcelain/30 text-porcelain hover:border-porcelain hover:bg-porcelain hover:text-ink',
+  solid: 'bg-ink text-porcelain hover:bg-rose',
+  outline: 'border border-ink text-ink hover:bg-ink hover:text-porcelain',
+  blush: 'bg-blush text-ink hover:bg-porcelain',
+  light: 'bg-porcelain text-ink hover:bg-blush',
+  'ghost-light': 'border border-porcelain/70 text-porcelain hover:bg-porcelain hover:text-ink',
 }
 
 interface Props extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -20,10 +21,10 @@ export function ButtonLink({ variant = 'solid', icon, external, className = '', 
     <a
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...rest}
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[0.92rem] font-medium transition-colors duration-200 ${styles[variant]} ${className}`}
+      className={`caps inline-flex min-h-13 items-center justify-center gap-2.5 px-7 transition-colors duration-300 ${styles[variant]} ${className}`}
     >
-      <span>{children}</span>
-      {icon && <span>{icon}</span>}
+      {children}
+      {icon}
     </a>
   )
 }

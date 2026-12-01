@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion'
 import { portfolio } from '../data/portfolio'
-import { Reveal } from './ui/Reveal'
+import { fadeUp, inView, stagger } from './ui/motion'
+import { ImageReveal, Reveal } from './ui/Reveal'
 import { SectionHeading } from './ui/SectionHeading'
 
 export function Approach() {
@@ -7,31 +9,17 @@ export function Approach() {
 
   return (
     <section id="approach" aria-labelledby="approach-title" className="py-20 md:py-32">
-      <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="order-2 lg:order-1 lg:col-span-4">
-          <img
-            src={approach.image.src}
-            srcSet={approach.image.srcSet}
-            sizes="(min-width: 1024px) 26vw, 80vw"
-            width={approach.image.width}
-            height={approach.image.height}
-            alt={approach.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto aspect-[4/5] w-full max-w-[20rem] sm:max-w-sm rounded-2xl object-cover object-[50%_30%]"
-          />
-        </Reveal>
-
-        <div className="order-1 lg:order-2 lg:col-span-8">
-          <SectionHeading id="approach-title" eyebrow="My approach" title="How I work with brands" />
-          <Reveal className="mt-10 space-y-6">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <SectionHeading id="approach-title" eyebrow="My approach" title={<>More than an <em>advert</em></>} />
+          <Reveal className="mt-8 space-y-5">
             {approach.statement.map((s, i) => (
               <p
                 key={i}
                 className={
                   i === 0
-                    ? 'font-serif text-[1.75rem] leading-[1.2] text-balance md:text-4xl'
-                    : 'max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl'
+                    ? 'font-serif text-[1.6rem] leading-snug text-balance md:text-3xl'
+                    : 'max-w-xl text-[1.05rem] leading-relaxed text-ink/75 md:text-lg'
                 }
               >
                 {s}
@@ -39,31 +27,54 @@ export function Approach() {
             ))}
           </Reveal>
         </div>
+
+        <ImageReveal
+          image={approach.image}
+          sizes="(min-width: 1024px) 34vw, 90vw"
+          className="aspect-[4/5] lg:col-span-5"
+          imgClassName="object-[50%_30%]"
+        />
       </div>
 
-      <div className="container-page mt-20 grid gap-12 md:mt-28 lg:grid-cols-12">
-        <Reveal className="lg:col-span-8">
-          <h3 className="eyebrow text-mute">My creative process</h3>
-          <dl className="mt-6 grid gap-8 md:grid-cols-3">
-            {process.map((p) => (
-              <div key={p.title}>
-                <dt className="font-serif text-2xl md:text-3xl">{p.title}</dt>
-                <dd className="mt-2 leading-relaxed text-ink/75">{p.body}</dd>
-              </div>
-            ))}
-          </dl>
+      <div className="container-page mt-20 md:mt-28">
+        <Reveal>
+          <h3 className="eyebrow text-rose">My creative process</h3>
         </Reveal>
+        <motion.dl
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={inView}
+          className="mt-6 grid border-t border-ink/15 md:grid-cols-3"
+        >
+          {process.map((p, i) => (
+            <motion.div
+              key={p.title}
+              variants={fadeUp}
+              className={`border-b border-ink/15 py-8 md:border-b-0 md:py-10 ${i > 0 ? 'md:border-l md:pl-8' : 'md:pr-8'}`}
+            >
+              <dt className="font-serif text-[1.9rem] leading-tight">{p.title}</dt>
+              <dd className="mt-3 leading-relaxed text-ink/70">{p.body}</dd>
+            </motion.div>
+          ))}
+        </motion.dl>
 
-        <Reveal className="lg:col-span-4">
-          <h3 className="eyebrow text-mute">Signature style</h3>
-          <ul className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-14">
+          <Reveal>
+            <h3 className="eyebrow text-rose">Signature style</h3>
+          </Reveal>
+          <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={inView} className="mt-5 flex flex-wrap gap-2">
             {signatureStyle.map((s) => (
-              <li key={s} className="rounded-full border border-ink/20 px-4 py-2 text-sm">
+              <motion.li
+                key={s}
+                variants={fadeUp}
+                className="caps border border-ink/20 px-4 py-2.5 text-[0.68rem] transition-colors hover:border-ink hover:bg-ink hover:text-porcelain"
+              >
                 {s}
-              </li>
+              </motion.li>
             ))}
-          </ul>
-        </Reveal>
+          </motion.ul>
+        </div>
       </div>
     </section>
   )

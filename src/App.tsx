@@ -7,6 +7,7 @@ import { Hero } from './components/Hero'
 import { Interests } from './components/Interests'
 import { Navbar } from './components/Navbar'
 import { Packages } from './components/Packages'
+import { Stats } from './components/Stats'
 import { Terms } from './components/Terms'
 import { Testimonial } from './components/Testimonial'
 import { WhyItWorks } from './components/WhyItWorks'
@@ -17,6 +18,7 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Stats />
         <About />
         <Interests />
         <Approach />

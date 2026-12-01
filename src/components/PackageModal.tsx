@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { portfolio } from '../data/portfolio'
 import type { Package } from '../types'
 import { WhatsAppIcon } from './ui/BrandIcons'
-import { easeOut } from './ui/Reveal'
+import { easeOut } from './ui/motion'
 
 interface Props {
   pkg: Package | null
@@ -84,19 +84,19 @@ export function PackageModal({ pkg, onClose }: Props) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ duration: 0.5, ease: easeOut }}
-            className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-2xl bg-porcelain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl md:p-12"
+            className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto overscroll-contain bg-porcelain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl md:p-12"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-5 right-5 grid size-11 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-porcelain"
+              className="absolute top-5 right-5 grid size-11 place-items-center border border-ink/15 transition-colors hover:bg-ink hover:text-porcelain"
             >
               <X size={18} aria-hidden />
             </button>
 
-            <p className="eyebrow text-mute">Collaboration package</p>
+            <p className="eyebrow text-rose">Collaboration package</p>
             <h2 id="pkg-modal-title" className="mt-3 pr-12 font-serif text-[2rem] leading-[1.05] md:text-5xl">
               {pkg.name}
             </h2>
@@ -145,13 +145,13 @@ export function PackageModal({ pkg, onClose }: Props) {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-ink px-6 text-sm font-medium text-porcelain transition-colors hover:bg-rose"
+                className="inline-flex caps min-h-13 flex-1 items-center justify-center gap-2.5 bg-ink px-6 text-[0.72rem] text-porcelain transition-colors hover:bg-rose"
               >
                 <WhatsAppIcon size={18} /> Book on WhatsApp
               </a>
               <a
                 href={mailLink}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-full border border-ink/20 px-6 text-sm font-medium transition-colors hover:border-ink"
+                className="inline-flex caps min-h-13 flex-1 items-center justify-center gap-2.5 border border-ink px-6 text-[0.72rem] transition-colors hover:bg-ink hover:text-porcelain"
               >
                 <Mail size={18} aria-hidden /> Ask by email
               </a>

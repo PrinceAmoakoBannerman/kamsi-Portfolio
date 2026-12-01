@@ -1,8 +1,11 @@
-import { Download, Mail, Phone } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ChevronRight, Download, Mail, Phone } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
 import { WhatsAppIcon, socialIcon, socialLabel } from './ui/BrandIcons'
 import { ButtonLink } from './ui/Button'
-import { Reveal } from './ui/Reveal'
+import { fadeUp, inView, stagger } from './ui/motion'
+import { ImageReveal, Reveal } from './ui/Reveal'
+import { SectionHeading } from './ui/SectionHeading'
 
 export function Contact() {
   const { contact, socials, meta } = portfolio
@@ -19,20 +22,17 @@ export function Contact() {
       Icon: socialIcon[s.platform],
       external: true,
     })),
+    { label: 'Media kit', value: 'Download PDF', href: meta.cvUrl, Icon: Download, external: false, download: meta.cvFileName },
   ]
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-ink text-porcelain">
-      <div className="container-page grid gap-14 py-20 md:py-32 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page grid gap-12 py-20 md:py-32 lg:grid-cols-12 lg:gap-16">
         <div className="min-w-0 lg:col-span-7">
+          <SectionHeading id="contact-title" eyebrow="Contact" tone="dark" title={<>Let's <em className="text-blush">collaborate</em></>} />
           <Reveal>
-            <p className="eyebrow text-mute-dark">Contact</p>
-            <h2 id="contact-title" className="mt-4 font-serif text-5xl leading-[1] sm:text-7xl">
-              {contact.heading}
-            </h2>
-            <p className="mt-6 max-w-md text-lg text-porcelain/75 md:text-xl">{contact.prompt}</p>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-porcelain/75 md:text-lg">{contact.prompt}</p>
+            <div className="mt-8 grid gap-3 sm:flex">
               <ButtonLink variant="blush" href={contact.whatsappUrl} external icon={<WhatsAppIcon size={16} />}>
                 Book on WhatsApp
               </ButtonLink>
@@ -43,47 +43,41 @@ export function Contact() {
             <p className="mt-4 text-sm text-mute-dark">{contact.bookingNote}</p>
           </Reveal>
 
-          <ul className="mt-14 border-t border-porcelain/15">
-            {rows.map(({ label, value, href, Icon, external }) => (
-              <li key={label} className="border-b border-porcelain/15">
+          <motion.ul
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={inView}
+            className="mt-12 border-t border-porcelain/15"
+          >
+            {rows.map(({ label, value, href, Icon, external, ...rest }) => (
+              <motion.li key={label} variants={fadeUp} className="border-b border-porcelain/15">
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="flex items-center gap-4 py-4 transition-colors hover:text-blush"
+                  {...('download' in rest ? { download: rest.download } : {})}
+                  className="group flex items-center gap-4 py-4 transition-colors hover:text-blush"
                 >
                   <Icon size={18} aria-hidden />
-                  <span className="w-20 shrink-0 text-sm text-mute-dark sm:w-24">{label}</span>
+                  <span className="caps w-24 shrink-0 text-[0.65rem] text-mute-dark">{label}</span>
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere] md:text-lg">{value}</span>
+                  <ChevronRight
+                    size={16}
+                    aria-hidden
+                    className="shrink-0 opacity-40 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
+                  />
                 </a>
-              </li>
+              </motion.li>
             ))}
-            <li className="border-b border-porcelain/15">
-              <a
-                href={meta.cvUrl}
-                download={meta.cvFileName}
-                className="flex items-center gap-4 py-4 transition-colors hover:text-blush"
-              >
-                <Download size={18} aria-hidden />
-                <span className="w-20 shrink-0 text-sm text-mute-dark sm:w-24">Media kit</span>
-                <span className="flex-1 md:text-lg">Download PDF</span>
-              </a>
-            </li>
-          </ul>
+          </motion.ul>
         </div>
 
-        <Reveal className="lg:col-span-5">
-          <img
-            src={contact.image.src}
-            srcSet={contact.image.srcSet}
-            sizes="(min-width: 1024px) 30vw, 80vw"
-            width={contact.image.width}
-            height={contact.image.height}
-            alt={contact.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto aspect-[4/5] w-full max-w-[20rem] rounded-2xl sm:max-w-sm object-cover object-[50%_25%] lg:mr-0"
-          />
-        </Reveal>
+        <ImageReveal
+          image={contact.image}
+          sizes="(min-width: 1024px) 30vw, 90vw"
+          className="aspect-[4/5] lg:col-span-5 lg:self-start"
+          imgClassName="object-[50%_25%]"
+        />
       </div>
     </section>
   )
