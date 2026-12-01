@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
-import { ButtonLink } from './ui/Button'
-import { socialIcon, socialLabel } from './ui/BrandIcons'
 import { easeOut } from './ui/motion'
 
 function Line({ children, delay, className = '' }: { children: React.ReactNode; delay: number; className?: string }) {
@@ -11,7 +9,7 @@ function Line({ children, delay, className = '' }: { children: React.ReactNode; 
       <motion.span
         initial={{ y: '110%' }}
         animate={{ y: 0 }}
-        transition={{ duration: 1, ease: easeOut, delay }}
+        transition={{ duration: 1.1, ease: easeOut, delay }}
         className={`block ${className}`}
       >
         {children}
@@ -21,13 +19,13 @@ function Line({ children, delay, className = '' }: { children: React.ReactNode; 
 }
 
 const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: easeOut, delay },
+  transition: { duration: 0.9, ease: easeOut, delay },
 })
 
 export function Hero() {
-  const { person, socials } = portfolio
+  const { person } = portfolio
 
   return (
     <section
@@ -35,7 +33,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate grid min-h-[calc(100svh-6.25rem)] overflow-hidden bg-ink lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-2 lg:bg-porcelain"
     >
-      {/* Photo: full-bleed behind the text on phones, right column on desktop */}
+      {/* Photo: full-bleed on phones, right half on desktop */}
       <div className="absolute inset-0 -z-10 overflow-hidden lg:relative lg:order-2 lg:z-0">
         <motion.img
           initial={{ scale: 1.14, opacity: 0.4 }}
@@ -49,72 +47,42 @@ export function Hero() {
           alt={person.heroImage.alt}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-[50%_18%]"
+          className="h-full w-full object-cover object-[50%_15%] grayscale"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/5 lg:hidden" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 via-45% to-transparent lg:hidden" />
+        <motion.div
+          aria-hidden
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.9 }}
+          className="absolute inset-3 border border-porcelain/30 lg:inset-6"
+        />
       </div>
 
-      <div className="container-page flex flex-col justify-end pt-24 pb-10 text-porcelain lg:order-1 lg:mr-0 lg:max-w-[39rem] lg:justify-center lg:py-20 lg:text-ink">
-        <motion.p {...fade(0.2)} className="eyebrow text-blush lg:text-rose">
-          {person.title}
-        </motion.p>
-
-        <h1 id="hero-title" className="mt-4 font-serif leading-[0.92]">
-          <Line delay={0.3} className="text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
+      <div className="container-page flex flex-col justify-end pt-24 pb-12 text-porcelain lg:order-1 lg:mr-0 lg:max-w-[39rem] lg:justify-center lg:py-20 lg:text-ink">
+        <h1 id="hero-title" className="font-serif leading-[0.9]">
+          <Line delay={0.3} className="text-[3.4rem] sm:text-7xl lg:text-[6.5rem]">
             Work with
           </Line>
-          <Line delay={0.42} className="text-[4.6rem] italic sm:text-8xl lg:text-[8.5rem]">
+          <Line delay={0.45} className="text-[4.8rem] italic sm:text-8xl lg:text-[8.5rem]">
             {person.name}
           </Line>
         </h1>
 
-        <motion.p {...fade(0.75)} className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-porcelain/85 lg:text-lg lg:text-ink/75">
-          {person.tagline} {person.niche}.
+        <motion.p {...fade(0.8)} className="caps mt-5 flex items-center gap-3 text-[0.7rem] text-blush lg:text-rose">
+          <span aria-hidden className="h-px w-8 bg-current" />
+          {person.title}
         </motion.p>
 
-        <motion.div {...fade(0.9)} className="mt-8 grid gap-3 sm:flex">
-          <ButtonLink variant="light" href="#packages" className="lg:bg-ink lg:text-porcelain lg:hover:bg-rose">
-            View packages
-          </ButtonLink>
-          <ButtonLink
-            variant="ghost-light"
-            href="#contact"
-            className="lg:border-ink lg:text-ink lg:hover:bg-ink lg:hover:text-porcelain"
-          >
-            Work with me
-          </ButtonLink>
-        </motion.div>
-
-        <motion.ul {...fade(1.05)} className="mt-7 flex items-center gap-1" aria-label="Social profiles">
-          {socials.map((s) => {
-            const Icon = socialIcon[s.platform]
-            return (
-              <li key={s.platform}>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${socialLabel[s.platform]} ${s.handle}`}
-                  className="grid size-11 place-items-center text-porcelain/80 transition-colors hover:text-blush lg:text-ink/70 lg:hover:text-rose"
-                >
-                  <Icon size={19} />
-                </a>
-              </li>
-            )
-          })}
-        </motion.ul>
+        <motion.a
+          {...fade(1)}
+          href="#packages"
+          className="caps group mt-9 inline-flex min-h-13 w-fit items-center gap-4 bg-porcelain px-7 text-[0.75rem] text-ink transition-colors hover:bg-blush lg:bg-ink lg:text-porcelain lg:hover:bg-rose"
+        >
+          View packages
+          <ArrowRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
+        </motion.a>
       </div>
-
-      <motion.a
-        href="#about"
-        aria-label="Scroll to about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 6, 0] }}
-        transition={{ opacity: { delay: 1.4 }, y: { delay: 1.4, duration: 2, repeat: Infinity, ease: 'easeInOut' } }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:left-1/4 lg:grid lg:size-11 lg:place-items-center"
-      >
-        <ArrowDown size={18} strokeWidth={1.5} />
-      </motion.a>
     </section>
   )
 }

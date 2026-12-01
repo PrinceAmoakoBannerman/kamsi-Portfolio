@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import { portfolio } from '../data/portfolio'
-import { fadeUp, inView, stagger } from './ui/motion'
-import { ImageReveal, Reveal } from './ui/Reveal'
+import { easeOut, fadeUp, inView, stagger } from './ui/motion'
+import { Photo } from './ui/Photo'
+import { Reveal } from './ui/Reveal'
 import { SectionHeading } from './ui/SectionHeading'
 
 export function Approach() {
@@ -28,12 +29,32 @@ export function Approach() {
           </Reveal>
         </div>
 
-        <ImageReveal
-          image={approach.image}
-          sizes="(min-width: 1024px) 34vw, 90vw"
-          className="aspect-[4/5] lg:col-span-5"
-          imgClassName="object-[50%_30%]"
-        />
+        <figure className="relative mx-auto w-[70%] max-w-[20rem] lg:col-span-5 lg:w-[80%]">
+          <motion.span
+            aria-hidden
+            initial={{ opacity: 0, x: -10, y: -10 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={inView}
+            transition={{ duration: 1.2, ease: easeOut, delay: 0.3 }}
+            className="absolute -inset-y-4 -right-4 left-4 rounded-full border border-rose/50"
+          />
+          <Photo
+            image={approach.image}
+            sizes="(min-width: 1024px) 26vw, 70vw"
+            shape="oval"
+            className="aspect-[3/5]"
+            imgClassName="object-[50%_30%]"
+          />
+          <motion.span
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={inView}
+            transition={{ duration: 0.8, ease: easeOut, delay: 0.6 }}
+            className="absolute bottom-10 -left-8 bg-porcelain px-4 py-3 font-serif text-xl italic shadow-[0_12px_30px_-16px_rgba(22,18,15,0.5)]"
+          >
+            Storytelling first.
+          </motion.span>
+        </figure>
       </div>
 
       <div className="container-page mt-20 md:mt-28">

@@ -4,7 +4,9 @@ import { portfolio } from '../data/portfolio'
 import { WhatsAppIcon, socialIcon, socialLabel } from './ui/BrandIcons'
 import { ButtonLink } from './ui/Button'
 import { fadeUp, inView, stagger } from './ui/motion'
-import { ImageReveal, Reveal } from './ui/Reveal'
+import { Badge } from './ui/Badge'
+import { Photo } from './ui/Photo'
+import { Reveal } from './ui/Reveal'
 import { SectionHeading } from './ui/SectionHeading'
 
 export function Contact() {
@@ -72,12 +74,17 @@ export function Contact() {
           </motion.ul>
         </div>
 
-        <ImageReveal
-          image={contact.image}
-          sizes="(min-width: 1024px) 30vw, 90vw"
-          className="aspect-[4/5] lg:col-span-5 lg:self-start"
-          imgClassName="object-[50%_25%]"
-        />
+        <figure className="relative mx-auto mb-6 w-[78%] max-w-[22rem] lg:col-span-5 lg:self-center lg:w-full">
+          <span aria-hidden className="absolute -inset-3 rounded-t-full border border-blush/40" />
+          <Photo
+            image={contact.image}
+            sizes="(min-width: 1024px) 30vw, 78vw"
+            shape="arch"
+            className="aspect-[3/4]"
+            imgClassName="object-[50%_25%]"
+          />
+          <Badge href={contact.whatsappUrl} text="Book a collab · Work with Si · " className="absolute -bottom-6 -left-6" />
+        </figure>
       </div>
     </section>
   )
