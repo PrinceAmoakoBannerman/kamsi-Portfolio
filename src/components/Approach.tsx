@@ -6,7 +6,7 @@ export function Approach() {
   const { approach, process, signatureStyle } = portfolio
 
   return (
-    <section id="approach" aria-labelledby="approach-title" className="py-24 md:py-32">
+    <section id="approach" aria-labelledby="approach-title" className="py-20 md:py-32">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-12">
         <Reveal className="order-2 lg:order-1 lg:col-span-4">
           <img
@@ -18,7 +18,7 @@ export function Approach() {
             alt={approach.image.alt}
             loading="lazy"
             decoding="async"
-            className="mx-auto aspect-[3/4] w-full max-w-sm rounded-2xl object-cover object-[50%_30%]"
+            className="mx-auto aspect-[4/5] w-full max-w-[20rem] sm:max-w-sm rounded-2xl object-cover object-[50%_30%]"
           />
         </Reveal>
 
@@ -30,7 +30,7 @@ export function Approach() {
                 key={i}
                 className={
                   i === 0
-                    ? 'font-serif text-3xl leading-[1.2] text-balance md:text-4xl'
+                    ? 'font-serif text-[1.75rem] leading-[1.2] text-balance md:text-4xl'
                     : 'max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl'
                 }
               >

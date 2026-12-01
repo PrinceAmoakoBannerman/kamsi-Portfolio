@@ -5,7 +5,7 @@ import { SectionHeading } from './ui/SectionHeading'
 export function Interests() {
   const { interests } = portfolio
   return (
-    <section aria-labelledby="interests-title" className="bg-shell py-24 md:py-32">
+    <section aria-labelledby="interests-title" className="bg-shell py-20 md:py-32">
       <div className="container-page grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading id="interests-title" eyebrow="Creative interests" title="What I create content around" />

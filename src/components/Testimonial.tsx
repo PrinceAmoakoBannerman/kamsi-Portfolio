@@ -4,7 +4,7 @@ import { Reveal } from './ui/Reveal'
 export function Testimonial() {
   const { testimonial: t } = portfolio
   return (
-    <section aria-labelledby="feedback-title" className="bg-blush-soft py-24 md:py-32">
+    <section aria-labelledby="feedback-title" className="bg-blush-soft py-20 md:py-32">
       <div className="container-page">
         <Reveal>
           <h2 id="feedback-title" className="eyebrow text-center text-ink/60">

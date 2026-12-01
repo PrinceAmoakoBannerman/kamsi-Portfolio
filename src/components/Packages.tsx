@@ -11,7 +11,7 @@ export function Packages() {
   const [selected, setSelected] = useState<Package | null>(null)
 
   return (
-    <section id="packages" aria-labelledby="packages-title" className="py-24 md:py-32">
+    <section id="packages" aria-labelledby="packages-title" className="py-20 md:py-32">
       <div className="container-page">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="packages-title" eyebrow="Rates" title="Collaboration packages" className="max-w-2xl" />

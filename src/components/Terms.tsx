@@ -10,7 +10,7 @@ export function Terms() {
   const baseId = useId()
 
   return (
-    <section id="terms" aria-labelledby="terms-title" className="py-24 md:py-32">
+    <section id="terms" aria-labelledby="terms-title" className="py-20 md:py-32">
       <div className="container-page grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading id="terms-title" eyebrow="Policies" title="Terms & conditions" />

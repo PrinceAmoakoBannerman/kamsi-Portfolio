@@ -5,7 +5,7 @@ import { SectionHeading } from './ui/SectionHeading'
 export function About() {
   const { about } = portfolio
   return (
-    <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
+    <section id="about" aria-labelledby="about-title" className="py-20 md:py-32">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <SectionHeading id="about-title" eyebrow="About" title="Hello, I'm Kamsi." />
@@ -28,17 +28,17 @@ export function About() {
             alt={about.image.alt}
             loading="lazy"
             decoding="async"
-            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-top lg:ml-auto"
+            className="mx-auto aspect-[4/5] w-full max-w-[20rem] sm:max-w-sm rounded-2xl object-cover object-top lg:ml-auto"
           />
         </Reveal>
       </div>
 
-      <div className="container-page mt-20 md:mt-24">
+      <div className="container-page mt-16 md:mt-24">
         <dl className="grid grid-cols-2 gap-y-10 border-t border-ink/15 pt-10 lg:grid-cols-4">
           {about.stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse gap-2">
               <dt className="text-sm text-mute">{s.label}</dt>
-              <dd className="font-serif text-5xl leading-none md:text-6xl">{s.value}</dd>
+              <dd className="font-serif text-[2.75rem] leading-none sm:text-5xl md:text-6xl">{s.value}</dd>
             </div>
           ))}
         </dl>

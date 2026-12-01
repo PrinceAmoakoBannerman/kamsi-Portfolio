@@ -23,11 +23,11 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-ink text-porcelain">
-      <div className="container-page grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
+      <div className="container-page grid gap-14 py-20 md:py-32 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-7">
           <Reveal>
             <p className="eyebrow text-mute-dark">Contact</p>
-            <h2 id="contact-title" className="mt-4 font-serif text-6xl leading-[1] sm:text-7xl">
+            <h2 id="contact-title" className="mt-4 font-serif text-5xl leading-[1] sm:text-7xl">
               {contact.heading}
             </h2>
             <p className="mt-6 max-w-md text-lg text-porcelain/75 md:text-xl">{contact.prompt}</p>
@@ -52,8 +52,8 @@ export function Contact() {
                   className="flex items-center gap-4 py-4 transition-colors hover:text-blush"
                 >
                   <Icon size={18} aria-hidden />
-                  <span className="w-24 text-sm text-mute-dark">{label}</span>
-                  <span className="flex-1 truncate md:text-lg">{value}</span>
+                  <span className="w-20 shrink-0 text-sm text-mute-dark sm:w-24">{label}</span>
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere] md:text-lg">{value}</span>
                 </a>
               </li>
             ))}
@@ -64,7 +64,7 @@ export function Contact() {
                 className="flex items-center gap-4 py-4 transition-colors hover:text-blush"
               >
                 <Download size={18} aria-hidden />
-                <span className="w-24 text-sm text-mute-dark">Media kit</span>
+                <span className="w-20 shrink-0 text-sm text-mute-dark sm:w-24">Media kit</span>
                 <span className="flex-1 md:text-lg">Download PDF</span>
               </a>
             </li>
@@ -81,7 +81,7 @@ export function Contact() {
             alt={contact.image.alt}
             loading="lazy"
             decoding="async"
-            className="mx-auto aspect-[3/4] w-full max-w-sm rounded-2xl object-cover object-[50%_25%] lg:mr-0"
+            className="mx-auto aspect-[4/5] w-full max-w-[20rem] rounded-2xl sm:max-w-sm object-cover object-[50%_25%] lg:mr-0"
           />
         </Reveal>
       </div>

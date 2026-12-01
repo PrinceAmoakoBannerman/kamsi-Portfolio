@@ -100,7 +100,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-0 z-50 flex flex-col bg-porcelain px-6 pt-24 pb-10 text-ink md:hidden">
+        <div id="mobile-menu" className="fixed inset-0 z-50 flex flex-col bg-porcelain px-6 pt-24 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-ink md:hidden">
           <ul className="flex flex-col">
             {nav.map((item) => (
               <li key={item.id} className="border-b border-ink/10">

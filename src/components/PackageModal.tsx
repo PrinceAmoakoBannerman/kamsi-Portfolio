@@ -84,7 +84,7 @@ export function PackageModal({ pkg, onClose }: Props) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ duration: 0.5, ease: easeOut }}
-            className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-porcelain p-7 shadow-xl sm:rounded-2xl md:p-12"
+            className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-2xl bg-porcelain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl md:p-12"
           >
             <button
               ref={closeRef}
@@ -97,7 +97,7 @@ export function PackageModal({ pkg, onClose }: Props) {
             </button>
 
             <p className="eyebrow text-mute">Collaboration package</p>
-            <h2 id="pkg-modal-title" className="mt-3 pr-12 font-serif text-4xl leading-[1.02] md:text-5xl">
+            <h2 id="pkg-modal-title" className="mt-3 pr-12 font-serif text-[2rem] leading-[1.05] md:text-5xl">
               {pkg.name}
             </h2>
             <p className="mt-4 font-serif text-4xl text-rose">{pkg.price}</p>
