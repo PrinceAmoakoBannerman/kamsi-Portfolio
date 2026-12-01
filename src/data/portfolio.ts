@@ -145,14 +145,6 @@ export const portfolio: Portfolio = {
     },
   ],
 
-  testimonial: {
-    quote:
-      'The content was amazing and so far we already have 7 people who have successfully booked and made payment.',
-    author: 'Stephanie',
-    role: "Owner of Fannie's Glam",
-    image: { src: '/images/stephanie-160.webp', alt: 'Stephanie, owner of Fannie’s Glam', width: 160, height: 198 },
-  },
-
   terms: [
     {
       title: 'Payment & booking',

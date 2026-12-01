@@ -54,7 +54,6 @@ export interface Portfolio {
   signatureStyle: string[]
   whyItWorks: TitledText[]
   packages: Package[]
-  testimonial: { quote: string; author: string; role: string; image: ImageAsset }
   terms: TermGroup[]
   termsNote: string
   contact: {

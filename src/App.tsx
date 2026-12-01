@@ -9,7 +9,6 @@ import { Navbar } from './components/Navbar'
 import { Packages } from './components/Packages'
 import { Stats } from './components/Stats'
 import { Terms } from './components/Terms'
-import { Testimonial } from './components/Testimonial'
 import { WhyItWorks } from './components/WhyItWorks'
 
 export default function App() {
@@ -24,7 +23,6 @@ export default function App() {
         <Approach />
         <WhyItWorks />
         <Packages />
-        <Testimonial />
         <Terms />
         <Contact />
       </main>
