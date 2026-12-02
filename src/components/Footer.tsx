@@ -57,24 +57,6 @@ export function Footer() {
         </ul>
       ),
     },
-    {
-      title: 'Follow me',
-      content: (
-        <ul>
-          {socials.map((s) => {
-            const Icon = socialIcon[s.platform]
-            return (
-              <li key={s.platform}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2.5`}>
-                  <Icon size={17} />
-                  {socialLabel[s.platform]} · {s.handle}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      ),
-    },
   ]
 
   return (
@@ -125,6 +107,28 @@ export function Footer() {
             )
           })}
         </ul>
+
+        <div className="border-b border-[#e3d9c9] py-9 text-center">
+          <h2 className="pl-[0.32em] text-[0.95rem] font-normal tracking-[0.32em] uppercase md:text-base">Follow me</h2>
+          <ul className="mt-6 flex justify-center gap-3">
+            {socials.map((s) => {
+              const Icon = socialIcon[s.platform]
+              return (
+                <li key={s.platform}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${socialLabel[s.platform]} ${s.handle}`}
+                    className="grid size-12 place-items-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-ink hover:text-porcelain"
+                  >
+                    <Icon size={19} />
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
 
         <div className="flex flex-col items-center gap-3 pt-12 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center">
           <a href="#top" className="font-serif text-4xl font-semibold">
