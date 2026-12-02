@@ -11,23 +11,54 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="overflow-hidden py-20 md:py-32">
       <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <figure className="relative mx-auto w-[78%] max-w-[22rem] lg:col-span-5 lg:w-full">
-          {/* bow-pattern panel from the media kit, offset behind the arch */}
-          <motion.div
-            aria-hidden
-            initial={{ opacity: 0, x: 24, y: -24 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={inView}
-            transition={{ duration: 1.2, ease: easeOut, delay: 0.2 }}
-            className="absolute -top-6 -right-8 bottom-16 left-10 bg-[url('/images/ribbon-400.webp')] bg-cover bg-center"
-          />
-          <Photo
-            image={about.image}
-            sizes="(min-width: 1024px) 30vw, 78vw"
-            shape="arch"
-            className="aspect-[3/4] ring-[6px] ring-porcelain"
-            imgClassName="object-top"
-          />
-          <figcaption className="caps mt-5 flex items-center gap-3 text-[0.62rem] text-mute">
+          <div className="relative">
+            {/* soft blush arch behind, hairline arch offset the other way */}
+            <motion.span
+              aria-hidden
+              initial={{ opacity: 0, x: -16, y: 16 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={inView}
+              transition={{ duration: 1.2, ease: easeOut, delay: 0.15 }}
+              className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-full bg-blush-soft"
+            />
+            <motion.span
+              aria-hidden
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={inView}
+              transition={{ duration: 1.4, ease: easeOut, delay: 0.35 }}
+              className="absolute -top-4 -right-4 -bottom-4 -left-4 rounded-t-full border border-rose/35"
+            />
+            <Photo
+              image={about.image}
+              sizes="(min-width: 1024px) 30vw, 78vw"
+              shape="arch"
+              className="relative aspect-[3/4]"
+              imgClassName="object-top"
+            />
+            <motion.svg
+              viewBox="0 0 100 100"
+              aria-hidden
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={inView}
+              transition={{ duration: 0.9, ease: easeOut, delay: 0.6 }}
+              className="absolute -right-9 bottom-10 size-24 rounded-full bg-porcelain text-rose shadow-[0_14px_30px_-16px_rgba(22,18,15,0.45)] md:size-28"
+            >
+              <g className="origin-center animate-[spin_22s_linear_infinite] motion-reduce:animate-none">
+                <path id="about-seal" fill="none" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" />
+                <text fill="currentColor" style={{ fontSize: '7.6px', textTransform: 'uppercase', fontWeight: 500 }}>
+                  <textPath href="#about-seal" textLength="216" lengthAdjust="spacing">
+                    Content creator · Brand collaborator ·
+                  </textPath>
+                </text>
+              </g>
+              <text x="50" y="57" textAnchor="middle" fill="currentColor" className="font-serif italic" style={{ fontSize: '22px' }}>
+                Si
+              </text>
+            </motion.svg>
+          </div>
+          <figcaption className="caps mt-10 flex items-center gap-3 text-[0.62rem] text-mute">
             <span aria-hidden className="h-px w-6 bg-current" />
             {person.name}, {person.title}
           </figcaption>
