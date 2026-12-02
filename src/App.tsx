@@ -4,6 +4,7 @@ import { About } from './components/About'
 import { Approach } from './components/Approach'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
+import { Enquiry } from './components/Enquiry'
 import { Hero } from './components/Hero'
 import { Interests } from './components/Interests'
 import { Loader, SEEN_KEY } from './components/Loader'
@@ -39,6 +40,7 @@ export default function App() {
         <WhyItWorks />
         <Packages />
         <Terms />
+        <Enquiry />
         <Contact />
       </main>
       <Footer />

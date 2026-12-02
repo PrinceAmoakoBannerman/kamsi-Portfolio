@@ -62,6 +62,7 @@ export interface Portfolio {
     bookingNote: string
     email: string
     phoneDisplay: string
+    whatsappNumber: string
     whatsappUrl: string
     image: ImageAsset
   }

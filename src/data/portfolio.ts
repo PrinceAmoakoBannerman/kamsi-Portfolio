@@ -201,6 +201,7 @@ export const portfolio: Portfolio = {
     bookingNote: 'Bookings are done solely on WhatsApp.',
     email: 'workwithsi2@gmail.com',
     phoneDisplay: '+233 (0) 556 170 870',
+    whatsappNumber: WHATSAPP_NUMBER,
     whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       "Hi Kamsi, I'd love to talk about a brand collaboration.",
     )}`,
